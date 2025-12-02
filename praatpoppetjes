@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>Tekst naar Spraak</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background-color: #f0f0f0;
+    }
+    textarea {
+      width: 80%;
+      height: 150px;
+      font-size: 16px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 5px;
+      cursor: pointer;
+      border: none;
+      border-radius: 5px;
+      background-color: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tekst naar Spraak</h1>
+  <textarea id="tekst" placeholder="Typ hier je tekst..."></textarea><br>
+  <button onclick="spreekTekst()">Lees hardop</button>
+  <button onclick="stopSpraak()">Stoppen</button>
+
+  <script>
+    let synth = window.speechSynthesis;
+    let currentUtterance;
+
+    function spreekTekst() {
+      const tekst = document.getElementById('tekst').value;
+      if (!tekst) {
+        alert("Typ eerst iets!");
+        return;
+      }
+      // Stop eventueel lopende spraak
+      if (synth.speaking) synth.cancel();
+
+      currentUtterance = new SpeechSynthesisUtterance(tekst);
+      currentUtterance.lang = 'nl-NL'; // Nederlands
+      currentUtterance.pitch = 1;      // Toonhoogte
+      currentUtterance.rate = 1;       // Snelheid
+
+      synth.speak(currentUtterance);
+    }
+
+    function stopSpraak() {
+      if (synth.speaking) {
+        synth.cancel();
+      }
+    }
+  </script>
+</body>
+</html>
+Voeg index.html toe website
+
+
